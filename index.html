@@ -54,10 +54,40 @@
     font-weight: 600;
     margin: 2px 0 0 0;
   }
+  .barra-entrada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
   p.instruccion {
     color: #475569;
-    margin: 0 0 8px 0;
+    margin: 0;
     font-size: 13.5px;
+  }
+  .btn-reiniciar {
+    background: #f1f5f9;
+    color: #0c2d57;
+    border: 1px solid #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+    box-shadow: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    flex-shrink: 0;
+  }
+  .btn-reiniciar:hover {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    filter: none;
+  }
+  .btn-reiniciar:active {
+    transform: scale(0.97);
   }
   textarea {
     width: 100%;
@@ -78,7 +108,7 @@
     border-color: #0284c7;
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
   }
-  button {
+  button.btn-principal {
     background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
     color: #ffffff;
     border: none;
@@ -92,10 +122,10 @@
     box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
     transition: transform 0.1s, filter 0.2s;
   }
-  button:hover {
+  button.btn-principal:hover {
     filter: brightness(1.07);
   }
-  button:active {
+  button.btn-principal:active {
     transform: scale(0.99);
   }
   .ok {
@@ -173,10 +203,13 @@
       </div>
     </div>
 
-    <p class="instruccion">Pega el bloque completo del correo aquí abajo:</p>
+    <div class="barra-entrada">
+      <p class="instruccion">Pega el bloque completo del correo aquí abajo:</p>
+      <button type="button" class="btn-reiniciar" onclick="reiniciar()">↻ Reiniciar</button>
+    </div>
     <textarea id="entrada" placeholder="A.- 120600.&#10;B.- 10 KM.&#10;C.- 8 / 8.&#10;D.- 02 nds al 020º&#10;E.- 15.7 ºC&#10;..."></textarea>
     
-    <button onclick="procesarYCopiar()">Procesar y Copiar Fila para Calc</button>
+    <button type="button" class="btn-principal" onclick="procesarYCopiar()">Procesar y Copiar Fila para Calc</button>
     <div id="mensaje" class="ok"></div>
 
     <div class="preview">
@@ -311,6 +344,17 @@ function parsearTemperatura(rawE) {
   return '';
 }
 
+function reiniciar() {
+  const entrada = document.getElementById('entrada');
+  const msg = document.getElementById('mensaje');
+  entrada.value = '';
+  document.getElementById('tablaBody').innerHTML =
+    '<tr><td colspan="8" style="font-weight: normal; color: #64748b; font-family: \'Segoe UI\', sans-serif;">Esperando datos...</td></tr>';
+  msg.innerText = '';
+  msg.classList.remove('visible');
+  entrada.focus();
+}
+
 function procesarYCopiar() {
   const raw = document.getElementById('entrada').value;
   const lineas = raw.split('\n');
@@ -378,4 +422,3 @@ function procesarYCopiar() {
 </script>
 </body>
 </html>
-```[cite: 1]
