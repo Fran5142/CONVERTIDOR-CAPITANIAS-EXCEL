@@ -317,7 +317,7 @@ function procesarYCopiar() {
   const datos = {};
 
   lineas.forEach(linea => {
-    const match = linea.match(/^\s*([A-J])\.\-\s*(.+)$/i);
+    const match = linea.match(/^\s*([A-J])(?:\.\-|\)|\.|\-)\s*(.+)$/i);
     if (match) {
       datos[match[1].toUpperCase()] = match[2].trim();
     }
@@ -378,3 +378,4 @@ function procesarYCopiar() {
 </script>
 </body>
 </html>
+```[cite: 1]
